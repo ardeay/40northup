@@ -244,7 +244,7 @@
     <div class="section-head">
       <div class="eyebrow">Room showcase</div>
       <h2>Five bedrooms, priced by the room</h2>
-      <p>The two upstairs bedrooms have California King beds, and the three downstairs bedrooms have Queen beds. Every bedroom comes furnished with a 50" TV, a closet, a Sealy memory foam mattress, and a desk.</p>
+      <p>The two upstairs bedrooms have California King beds, and the three downstairs bedrooms have Queen beds. Every bedroom comes furnished with a TV (50" in Bedrooms 1–4, 40" in Bedroom 5), a closet, a Sealy memory foam mattress, and a desk.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter rooms by floor">
       <button class="chip" data-floor="all" aria-pressed="true">All Rooms</button>
@@ -307,9 +307,9 @@
       <div><div class="ico">📶</div><h3>High-speed internet</h3><p>High-speed internet throughout the house.</p></div>
       <div><div class="ico">🔥</div><h3>Oil heating</h3><p>The house is heated with oil.</p></div>
       <div><div class="ico">🍳</div><h3>2 kitchens, 2 laundry rooms</h3><p>Two kitchens and two laundry rooms shared across the house.</p></div>
-      <div><div class="ico">📺</div><h3>60" TV in the living room</h3><p>Plus a 50" TV in every bedroom.</p></div>
+      <div><div class="ico">📺</div><h3>60" TV in the living room</h3><p>Plus a smart TV in every bedroom: 50" in Bedrooms 1–4, 40" in Bedroom 5.</p></div>
       <div><div class="ico">🚗</div><h3>5 off-street parking spaces</h3><p>Five parking spaces on the property.</p></div>
-      <div><div class="ico">🛏️</div><h3>Furnished bedrooms</h3><p>Sealy memory foam mattress, desk, closet, and 50" TV in each room.</p></div>
+      <div><div class="ico">🛏️</div><h3>Furnished bedrooms</h3><p>Sealy memory foam mattress, desk, closet, and a TV in each room (50" in Bedrooms 1–4, 40" in Bedroom 5).</p></div>
       <div><div class="ico">🛁</div><h3>2 bathrooms</h3><p>Two bathrooms in the house.</p></div>
       <div><div class="ico">🏡</div><h3>5 bedrooms</h3><p>Two bedrooms upstairs and three on the lower level.</p></div>
     </div>
@@ -641,7 +641,7 @@ window.NorthupPlans = (function () {
       '<div class="body">' +
         '<div class="top"><h3>' + r.name + '</h3><div class="rate"><b>$' + r.price.toLocaleString() + '</b><span>per month</span></div></div>' +
         '<ul class="meta"><li>' + r.size + '</li>' + (r.bed ? '<li>' + r.bed + '</li>' : '') + '</ul>' +
-        '<ul class="incl">' + included.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>' +
+        '<ul class="incl">' + (r.name.indexOf('Bedroom 5')===0 ? ['40\" TV'] : included.slice(0,1)).concat(included.slice(1)).map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>' +
       '</div>';
     grid.appendChild(el);
     var main = el.querySelector(".media img");
@@ -754,7 +754,7 @@ window.NorthupPlans = (function () {
       "u-bed2": { name:"Bedroom 2 — Upper Secondary", level:"Upper Level", size:"13'2\" × 9'10\" (about 130 sq ft)", bed:"California King bed", price:1100, photos:["020252307","020301091","020309639"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
       "l-br1": { name:"Bedroom 3 — Lower Front-Left", level:"Lower Level", size:"Front-left downstairs room", bed:"Queen bed", price:1000, photos:["003931255","003945900"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
       "l-br2": { name:"Bedroom 4 — Lower Front-Right", level:"Lower Level", size:"14' × 11' (about 154 sq ft)", bed:"Queen bed", price:1150, photos:["002627334","002657724","002720144","002812524"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
-      "l-br3": { name:"Bedroom 5 — Lower Back-Right", level:"Lower Level", size:"10'9¾\" × 11'9\" (about 127 sq ft)", bed:"Queen bed", price:900, photos:["002416591","002524831","002540677","002548629"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
+      "l-br3": { name:"Bedroom 5 — Lower Back-Right", level:"Lower Level", size:"10'9¾\" × 11'9\" (about 127 sq ft)", bed:"Queen bed", price:900, photos:["002416591","002524831","002540677","002548629"], feats:["40\" TV","Sealy memory foam mattress","Desk","Closet"] },
       "u-living": { name:"Living Room", level:"Upper Level", feats:["60\" TV","Dining area alongside"] },
       "u-kitchen": { name:"Kitchen", level:"Upper Level", size:"8'10\" × 9'10\"", feats:["One of the two kitchens in the house"] },
       "u-dining": { name:"Dining Area", level:"Upper Level", size:"8'7\" × 10'2\"", feats:["Next to the kitchen and living room"] },
