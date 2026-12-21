@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231d3557%22/><path d=%22M6 16 L16 7 L26 16 V26 H6 Z%22 fill=%22%23f4efe6%22/></svg>">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>40 Northup St · 5-Bedroom Rental in Wakefield, RI</title>
@@ -136,7 +137,74 @@
   .lb .close{top:16px;right:16px}
   .lb .prev{left:14px;top:50%;transform:translateY(-50%)}
   .lb .next{right:14px;top:50%;transform:translateY(-50%)}
+
+  /* Room card floor-plan preview */
+  .room .fp-mini{display:flex;align-items:center;gap:12px;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--cream);text-decoration:none;color:var(--navy)}
+  .room .fp-mini:hover{border-color:var(--cedar)}
+  .room .fp-mini .fp-thumb{flex:0 0 118px}
+  .room .fp-mini svg{width:100%;height:auto;display:block}
+  .room .fp-mini .fp-cap{font-size:.84rem;font-weight:600;line-height:1.35}
+  .room .fp-mini .fp-cap small{display:block;font-weight:500;color:var(--muted)}
+  .plan .frame{cursor:default;background:#fff;aspect-ratio:auto;height:auto}
+  .plan .frame svg{width:100%;height:auto}
+
+  /* Map */
+  .map-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}
+  @media (max-width:960px){.map-layout{grid-template-columns:1fr}}
+  #map{height:600px;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);background:#e8eef0;z-index:0}
+  @media (max-width:640px){#map{height:440px}}
+  .map-side{display:flex;flex-direction:column;gap:10px;max-height:600px;overflow:auto;padding-right:4px}
+  @media (max-width:960px){.map-side{max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.map-side{grid-template-columns:1fr}}
+  .spot{display:grid;grid-template-columns:38px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .spot:hover,.spot.active{border-color:var(--cedar);box-shadow:0 6px 18px rgba(29,53,87,.10)}
+  .spot .num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem}
+  .spot h3{font-family:Inter,sans-serif;font-size:.98rem;font-weight:700;color:var(--navy);margin:0}
+  .spot p{margin:2px 0 0;color:var(--muted);font-size:.84rem}
+  .spot a{font-size:.84rem;font-weight:600;color:var(--cedar)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;font-size:.88rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:50%}
+  .legend i.line{width:26px;height:5px;border-radius:3px}
+  .legend i.zone{border-radius:50%;background:rgba(61,107,122,.18);border:2px dashed #3d6b7a}
+  .leaflet-popup-content{margin:12px 14px;font-family:Inter,sans-serif;min-width:190px}
+  .pp b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.05rem;color:#1d3557;margin-bottom:2px}
+  .pp .cat{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#b5654a;font-weight:700}
+  .pp .d{font-size:.86rem;color:#3b4650;margin:6px 0}
+  .pp a{font-weight:600}
+  .pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff;font-weight:700;font-size:.82rem}
+  .pin span{transform:rotate(45deg)}
+  .pin.home{width:40px;height:40px;background:#1d3557;border-radius:50%;transform:none;font-size:1.15rem}
+  .pin.home span{transform:none}
+  .map-fallback{padding:30px;text-align:center;color:var(--muted)}
+
+  /* Explorer */
+  .explorer{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+  @media (max-width:900px){.explorer{grid-template-columns:1fr}}
+  .xp-plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow)}
+  .xp-plan svg{width:100%;height:auto;display:block}
+  .xp-plan .fp-room:hover{fill:#f3cdbd !important}
+  .xp-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:sticky;top:80px}
+  @media (max-width:900px){.xp-panel{position:static}}
+  .xp-panel .xp-photo{position:relative;aspect-ratio:4/3;background:var(--sand-2);cursor:zoom-in}
+  .xp-panel .xp-photo img{width:100%;height:100%;object-fit:cover}
+  .xp-panel .xp-photo.nophoto{display:flex;align-items:center;justify-content:center;cursor:default;background:linear-gradient(135deg,#eef3f4,#f4efe6)}
+  .xp-panel .xp-photo.nophoto svg{width:70%;height:auto}
+  .xp-panel .thumbs{display:flex;gap:6px;padding:8px 8px 0;overflow-x:auto}
+  .xp-panel .thumbs button{border:2px solid transparent;padding:0;border-radius:8px;overflow:hidden;background:none;cursor:pointer;flex:0 0 64px;height:48px}
+  .xp-panel .thumbs button.active{border-color:var(--cedar)}
+  .xp-panel .thumbs img{width:100%;height:100%;object-fit:cover}
+  .xp-body{padding:18px 20px 22px}
+  .xp-body .lvl{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--cedar)}
+  .xp-body h3{font-size:1.45rem;color:var(--navy);margin:4px 0 8px}
+  .xp-body .rate{font-family:Fraunces,Georgia,serif;font-size:1.4rem;color:var(--cedar);font-weight:650}
+  .xp-body ul.feats{margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--line);list-style:none;display:grid;gap:6px;font-size:.93rem}
+  .xp-body ul.feats li{padding-left:20px;position:relative}
+  .xp-body ul.feats li::before{content:"✓";position:absolute;left:0;color:var(--sea);font-weight:700}
+  .xp-hint{font-size:.85rem;color:var(--muted);margin-top:10px}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body>
 
@@ -148,6 +216,7 @@
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#plans">Floor Plans</a></li>
       <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#location">Location</a></li>
     </ul>
     <a class="btn btn-primary" href="#contact">Schedule a Tour</a>
   </div>
@@ -208,18 +277,18 @@
     <div class="section-head">
       <div class="eyebrow">Floor plans</div>
       <h2>Upper and lower levels</h2>
-      <p>Click a plan to open it full size.</p>
+      <p>Redrawn from the original plans. Use the interactive layout below to see photos for each room.</p>
     </div>
     <div class="plans">
       <div class="plan">
-        <div class="frame" data-full="images/floorplan-upper.jpg" data-cap="Upper level floor plan"><img src="images/floorplan-upper.jpg" alt="Upper level floor plan showing the primary bedroom, second bedroom, bath, kitchen, dining area and living room" loading="lazy"></div>
+        <div class="frame" id="planUpper"></div>
         <h3>Upper Level</h3>
-        <p>Primary bedroom (15'8" × 11'1"), bedroom (13'2" × 9'10"), bath, kitchen, dining area, and living room (14'8" × 14'1").</p>
+        <p>Primary bedroom (15'8" × 11'1", California King), secondary bedroom (13'2" × 9'10", California King), bath, kitchen, dining area, and living room (14'8" × 14'1").</p>
       </div>
       <div class="plan">
-        <div class="frame" data-full="images/floorplan-lower.jpg" data-cap="Lower level renovation floor plan"><img src="images/floorplan-lower.jpg" alt="Lower level renovation floor plan showing Bedroom 1, Bedroom 2, Bedroom 3, bathroom, living room and laundry" loading="lazy"></div>
-        <h3>Lower Level ("40 Northup Renovation")</h3>
-        <p>Bedroom 1, Bedroom 2, Bedroom 3 (10'9¾" × 11'9"), bathroom, living room, and laundry.</p>
+        <div class="frame" id="planLower"></div>
+        <h3>Lower Level</h3>
+        <p>Bedroom 1 (14' × 11', Queen), Bedroom 2 (Queen), Bedroom 3 (10'9¾" × 11'9", Queen), bathroom, living room with slider and bay window, and washer/dryer.</p>
       </div>
     </div>
   </div>
@@ -244,6 +313,51 @@
       <div><div class="ico">🛏️</div><h3>Furnished bedrooms</h3><p>Sealy memory foam mattress, desk, closet, and 50" TV in each room.</p></div>
       <div><div class="ico">🛁</div><h3>2 bathrooms</h3><p>Two bathrooms in the house.</p></div>
       <div><div class="ico">🏡</div><h3>5 bedrooms</h3><p>Two bedrooms upstairs and three on the lower level.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="location">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Location &amp; neighborhood</div>
+      <h2>On the bike path, minutes from downtown Wakefield</h2>
+      <p>40 Northup St sits beside the William C. O'Neill Bike Path. Downtown Wakefield's restaurants, bars, coffee shops, and bakery are a short walk away. Click a pin or a card to see each spot.</p>
+    </div>
+    <div class="legend">
+      <span><i style="background:#1d3557"></i>40 Northup St</span>
+      <span><i class="line" style="background:#2e8b57"></i>William C. O'Neill Bike Path</span>
+      <span><i class="zone"></i>Downtown Wakefield</span>
+      <span><i style="background:#b5654a"></i>Restaurants &amp; bars</span>
+      <span><i style="background:#3d6b7a"></i>Coffee, café &amp; bakery</span>
+    </div>
+    <div class="map-layout">
+      <div id="map"><div class="map-fallback">Loading map…</div></div>
+      <div class="map-side" id="spotList"></div>
+    </div>
+    <p class="note">Distances and times are walking or biking routes from 40 Northup St calculated on OpenStreetMap. Map data © OpenStreetMap contributors.</p>
+  </div>
+</section>
+
+
+<section class="section alt" id="explorer">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Interactive layout</div>
+      <h2>Explore the floor plans</h2>
+      <p>Hover over a room (or tap it) to see its photos and details.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Choose a floor">
+      <button class="chip" data-xp-floor="upper" aria-pressed="true">Upper Level</button>
+      <button class="chip" data-xp-floor="lower" aria-pressed="false">Lower Level</button>
+    </div>
+    <div class="explorer">
+      <div>
+        <div class="xp-plan" id="xpPlan"></div>
+        <p class="xp-hint">Highlighted rooms are bedrooms. Shared spaces show what's on that level.</p>
+      </div>
+      <aside class="xp-panel" id="xpPanel" aria-live="polite"></aside>
     </div>
   </div>
 </section>
@@ -277,6 +391,205 @@
   <div class="cap" id="lbCap"></div>
 </div>
 
+<script>
+/* Floor plan SVGs for 40 Northup St, traced from the upper-level plan and the "40 Northup Renovation" lower-level plan. */
+window.NorthupPlans = (function () {
+  "use strict";
+  var WALL = "#1d3557", FILL_BED = "#fbf6ec", FILL_SHARED = "#eef3f4", FILL_UTIL = "#e6e1d6", HILITE = "#e9a98f";
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function poly(pts) { return pts.map(function (p) { return p[0] + "," + p[1]; }).join(" "); }
+  function label(x, y, lines, cls) {
+    return lines.map(function (t, i) {
+      return '<text x="' + x + '" y="' + (y + i * (cls === "dim" ? 15 : 18)) + '" text-anchor="middle" class="' + (cls || "lbl") + '">' + esc(t) + "</text>";
+    }).join("");
+  }
+  // window marker: a gap in the wall drawn as a light blue band
+  function win(x1, y1, x2, y2) {
+    var horiz = y1 === y2;
+    if (horiz) return '<rect x="' + Math.min(x1, x2) + '" y="' + (y1 - 6) + '" width="' + Math.abs(x2 - x1) + '" height="12" fill="#fff" stroke="#5aa0c8" stroke-width="2.5"/>';
+    return '<rect x="' + (x1 - 6) + '" y="' + Math.min(y1, y2) + '" width="12" height="' + Math.abs(y2 - y1) + '" fill="#fff" stroke="#5aa0c8" stroke-width="2.5"/>';
+  }
+  // door: opening gap + leaf line + quarter arc. (hx,hy) hinge, len, dir = angle of closed leaf (deg), swing = +/-1
+  function door(hx, hy, len, closedDeg, swingDeg) {
+    var r = Math.PI / 180;
+    var ex = hx + len * Math.cos(closedDeg * r), ey = hy + len * Math.sin(closedDeg * r);
+    var ox = hx + len * Math.cos(swingDeg * r), oy = hy + len * Math.sin(swingDeg * r);
+    var sweep = ((swingDeg - closedDeg + 540) % 360) > 180 ? 0 : 1;
+    return '<line x1="' + hx + '" y1="' + hy + '" x2="' + ox.toFixed(1) + '" y2="' + oy.toFixed(1) + '" stroke="' + WALL + '" stroke-width="2"/>' +
+      '<path d="M' + ex.toFixed(1) + " " + ey.toFixed(1) + " A" + len + " " + len + " 0 0 " + sweep + " " + ox.toFixed(1) + " " + oy.toFixed(1) + '" fill="none" stroke="#8a94a0" stroke-width="1.5"/>';
+  }
+  function gap(x1, y1, x2, y2) { // erase wall for a doorway
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#ffffff" stroke-width="9"/>';
+  }
+
+  function upper(opts) {
+    opts = opts || {};
+    var hi = opts.highlight;
+    var s = [];
+    s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 690" class="fp-svg" role="img" aria-label="Upper level floor plan">');
+    s.push('<style>.fp-svg text{font-family:Inter,system-ui,sans-serif;fill:#1d3557}.fp-svg .lbl{font-size:17px;font-weight:600}.fp-svg .dim{font-size:13px;fill:#5b6670}.fp-svg .small{font-size:12px;fill:#5b6670}.fp-svg .ttl{font-size:20px;font-weight:700;letter-spacing:.08em}.fp-room{transition:fill .18s}.fp-svg text,.fp-svg line,.fp-svg path,.fp-svg rect,.fp-svg ellipse,.fp-svg circle,.fp-svg g{pointer-events:none}.fp-svg .fp-room{pointer-events:all}</style>');
+    s.push('<rect width="830" height="690" fill="#ffffff"/>');
+    s.push('<text x="415" y="36" text-anchor="middle" class="ttl">UPPER LEVEL</text>');
+
+    function room(id, pts, fill, bed) {
+      var f = hi === id ? HILITE : fill;
+      var tag = bed ? ' data-room="' + id + '"' : ' data-room="' + id + '"';
+      return '<polygon class="fp-room' + (bed ? " is-bed" : "") + '"' + tag + ' points="' + poly(pts) + '" fill="' + f + '" stroke="none" style="cursor:pointer"/>';
+    }
+    // rooms
+    s.push(room("u-bed2", [[50,60],[335,60],[335,265],[130,265],[130,320],[50,320]], FILL_BED, true));
+    s.push(room("u-bath", [[335,60],[475,60],[475,265],[335,265]], FILL_SHARED));
+    s.push(room("u-kitchen", [[475,60],[650,60],[650,265],[475,265]], FILL_SHARED));
+    s.push(room("u-dining", [[650,60],[800,60],[800,265],[650,265]], FILL_SHARED));
+    s.push(room("u-hall", [[130,265],[560,265],[560,380],[490,380],[490,320],[130,320]], "#f7f7f5"));
+    s.push(room("u-primary", [[50,320],[400,320],[400,640],[50,640]], FILL_BED, true));
+    s.push(room("u-foyer", [[400,470],[490,470],[490,640],[400,640]], "#f7f7f5"));
+    s.push(room("u-living", [[560,265],[800,265],[800,640],[490,640],[490,380],[560,380]], FILL_SHARED));
+    // closet in secondary bedroom
+    s.push('<rect x="300" y="230" width="35" height="35" fill="#d9d2c3" stroke="' + WALL + '" stroke-width="2"/>');
+
+    // walls
+    var walls = [
+      [[50,60],[800,60]], [[800,60],[800,640]], [[800,640],[50,640]], [[50,640],[50,60]],
+      [[335,60],[335,265]], [[475,60],[475,265]], [[650,60],[650,265]],
+      [[50,320],[400,320]], [[130,265],[130,320]], [[130,265],[560,265]],
+      [[400,320],[400,640]], [[490,380],[560,380]], [[560,265],[560,380]], [[490,380],[490,640]]
+    ];
+    s.push('<g stroke="' + WALL + '" stroke-width="8" stroke-linecap="square">' + walls.map(function (w) { return '<line x1="' + w[0][0] + '" y1="' + w[0][1] + '" x2="' + w[1][0] + '" y2="' + w[1][1] + '"/>'; }).join("") + "</g>");
+
+    // doorways + swings
+    s.push(gap(225, 265, 265, 265)); s.push(door(225, 265, 40, 0, 90));          // secondary bedroom to hall
+    s.push(gap(380, 265, 420, 265)); s.push(door(420, 265, 40, 180, 90));         // bath
+    s.push(gap(150, 320, 190, 320)); s.push(door(150, 320, 40, 0, 90));           // primary bedroom
+    s.push(gap(400, 400, 400, 440));                                              // foyer opening
+    s.push(gap(425, 640, 470, 640)); s.push(door(425, 640, 45, 0, -90));          // front door
+    s.push(gap(560, 300, 560, 345));                                              // hall to living
+
+    // windows
+    s.push(win(150, 60, 235, 60));        // secondary bedroom
+    s.push(win(50, 450, 50, 540));        // primary bedroom
+    s.push(win(600, 640, 700, 640));      // living room
+    s.push(win(800, 420, 800, 500));      // living room side
+    s.push(win(700, 60, 760, 60));        // dining
+    s.push(win(370, 60, 440, 60));        // bath
+
+    // stairs in foyer
+    var st = [];
+    for (var i = 0; i < 7; i++) st.push('<line x1="408" y1="' + (490 + i * 18) + '" x2="482" y2="' + (490 + i * 18) + '" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<rect x="408" y="490" width="74" height="108" fill="none" stroke="#8a94a0" stroke-width="1.5"/>' + st.join(""));
+    s.push('<path d="M445 600 L445 505" stroke="#5b6670" stroke-width="1.5" marker-end="url(#arr)"/>');
+    s.push('<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5b6670"/></marker></defs>');
+
+    // bath fixtures
+    s.push('<ellipse cx="370" cy="110" rx="16" ry="22" fill="none" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<rect x="420" y="80" width="40" height="26" rx="4" fill="none" stroke="#8a94a0" stroke-width="1.5"/>');
+    // kitchen counters
+    s.push('<rect x="482" y="67" width="160" height="26" fill="#e3e8ea" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<rect x="482" y="67" width="26" height="150" fill="#e3e8ea" stroke="#8a94a0" stroke-width="1.5"/>');
+
+    // labels
+    s.push(label(190, 160, ["BEDROOM", "13'2\" × 9'10\""], "lbl").replace('class="lbl">13', 'class="dim">13'));
+    s.push('<text x="405" y="150" text-anchor="middle" class="lbl">BATH</text><text x="405" y="170" text-anchor="middle" class="dim">6\'8" × 9\'10"</text>');
+    s.push('<text x="565" y="150" text-anchor="middle" class="lbl">KITCHEN</text><text x="565" y="170" text-anchor="middle" class="dim">8\'10" × 9\'10"</text>');
+    s.push('<text x="725" y="150" text-anchor="middle" class="lbl">DINING</text><text x="725" y="168" text-anchor="middle" class="lbl">AREA</text><text x="725" y="188" text-anchor="middle" class="dim">8\'7" × 10\'2"</text>');
+    s.push('<text x="225" y="470" text-anchor="middle" class="lbl">PRIMARY BEDROOM</text><text x="225" y="490" text-anchor="middle" class="dim">15\'8" × 11\'1"</text>');
+    s.push('<text x="345" y="300" text-anchor="middle" class="small">HALL 13\'11" × 6\'3"</text>');
+    s.push('<text x="445" y="465" text-anchor="middle" class="small">FOYER</text>');
+    s.push('<text x="650" y="440" text-anchor="middle" class="lbl">LIVING ROOM</text><text x="650" y="460" text-anchor="middle" class="dim">14\'8" × 14\'1"</text>');
+    s.push("</svg>");
+    return s.join("");
+  }
+
+  function lower(opts) {
+    opts = opts || {};
+    var hi = opts.highlight;
+    var s = [];
+    s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 680" class="fp-svg" role="img" aria-label="Lower level floor plan">');
+    s.push('<style>.fp-svg text{font-family:Inter,system-ui,sans-serif;fill:#1d3557}.fp-svg .lbl{font-size:17px;font-weight:600}.fp-svg .dim{font-size:13px;fill:#5b6670}.fp-svg .small{font-size:12px;fill:#5b6670}.fp-svg .ttl{font-size:20px;font-weight:700;letter-spacing:.08em}.fp-room{transition:fill .18s}.fp-svg text,.fp-svg line,.fp-svg path,.fp-svg rect,.fp-svg ellipse,.fp-svg circle,.fp-svg g{pointer-events:none}.fp-svg .fp-room{pointer-events:all}</style>');
+    s.push('<rect width="820" height="680" fill="#ffffff"/>');
+    s.push('<text x="410" y="36" text-anchor="middle" class="ttl">LOWER LEVEL</text>');
+
+    function room(id, pts, fill, bed) {
+      return '<polygon class="fp-room' + (bed ? " is-bed" : "") + '" data-room="' + id + '" points="' + poly(pts) + '" fill="' + (hi === id ? HILITE : fill) + '" style="cursor:pointer"/>';
+    }
+    s.push(room("l-living", [[40,60],[330,60],[330,330],[40,330]], FILL_SHARED));
+    s.push(room("l-br1", [[40,330],[370,330],[370,640],[40,640]], FILL_BED, true));
+    s.push(room("l-br1closet", [[300,420],[370,420],[370,640],[300,640]], "#efe7d8"));
+    s.push(room("l-bath", [[330,60],[450,60],[450,250],[330,250]], FILL_SHARED));
+    s.push(room("l-laundry", [[450,60],[540,60],[540,420],[450,420]], FILL_UTIL));
+    s.push(room("l-hall", [[330,250],[450,250],[450,420],[540,420],[540,470],[370,470],[370,330],[330,330]], "#f7f7f5"));
+    s.push(room("l-stairs", [[370,470],[540,470],[540,640],[370,640]], "#f7f7f5"));
+    s.push(room("l-br3", [[540,130],[780,130],[780,400],[540,400]], FILL_BED, true));
+    s.push(room("l-br3closet", [[540,300],[640,300],[640,400],[540,400]], "#efe7d8"));
+    s.push(room("l-br2closet", [[450,420],[540,420],[540,540],[450,540]], "#efe7d8"));
+    s.push(room("l-br2", [[540,400],[780,400],[780,640],[450,640],[450,540],[540,540]], FILL_BED, true));
+
+    var walls = [
+      [[40,60],[540,60]], [[40,60],[40,640]], [[40,640],[780,640]], [[780,130],[780,640]], [[540,130],[780,130]],
+      [[540,60],[540,130]],
+      [[330,60],[330,330]], [[450,60],[450,640]], [[540,130],[540,640]],
+      [[330,250],[450,250]], [[450,420],[540,420]], [[370,470],[450,470]],
+      [[40,330],[370,330]], [[370,330],[370,640]], [[300,420],[370,420]], [[300,420],[300,640]],
+      [[540,400],[780,400]], [[540,300],[640,300]], [[640,300],[640,400]],
+      [[450,540],[540,540]]
+    ];
+    s.push('<g stroke="' + WALL + '" stroke-width="8" stroke-linecap="square">' + walls.map(function (w) { return '<line x1="' + w[0][0] + '" y1="' + w[0][1] + '" x2="' + w[1][0] + '" y2="' + w[1][1] + '"/>'; }).join("") + "</g>");
+    // chimney / boiler mass
+    s.push('<rect x="318" y="250" width="24" height="30" fill="#1d3557"/>');
+
+    // doors
+    s.push(gap(300, 330, 340, 330)); s.push(door(300, 330, 40, 0, 90));        // BR1 from living
+    s.push(gap(330, 270, 330, 310));                                          // living to hall area
+    s.push(gap(600, 400, 640, 400));                                          // BR3 closet/BR3 entry
+    s.push(gap(540, 230, 540, 270)); s.push(door(540, 270, 40, -90, 180));     // BR3 door
+    s.push(gap(450, 470, 450, 510)); s.push(door(450, 510, 40, -90, 0));       // BR2 closet entry
+    s.push(gap(370, 580, 370, 620));                                          // mid-level front door
+    s.push(gap(450, 130, 450, 170));                                          // bath door
+
+    // windows
+    s.push(win(40, 120, 40, 200));        // slider, living room
+    s.push('<text x="30" y="160" text-anchor="middle" class="small" transform="rotate(-90 30 160)">SLIDER</text>');
+    s.push(win(140, 60, 240, 60));        // bay window
+    s.push('<path d="M140 60 L160 46 L220 46 L240 60" fill="#dff0f8" stroke="#5aa0c8" stroke-width="2"/>');
+    s.push(win(40, 470, 40, 560));        // BR1
+    s.push(win(180, 640, 270, 640));      // BR1
+    s.push(win(580, 640, 680, 640));      // BR2
+    s.push(win(780, 230, 780, 290));      // BR3
+    s.push(win(470, 60, 510, 60));        // laundry
+
+    // stairs
+    var st = [];
+    for (var i = 0; i < 8; i++) st.push('<line x1="' + (385 + i * 18) + '" y1="485" x2="' + (385 + i * 18) + '" y2="630" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push(st.join(""));
+
+    // fixtures
+    s.push('<rect x="350" y="90" width="40" height="120" rx="14" fill="none" stroke="#8a94a0" stroke-width="1.5"/>'); // tub
+    s.push('<ellipse cx="420" cy="90" rx="14" ry="12" fill="none" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<rect x="465" y="90" width="60" height="40" fill="none" stroke="#8a94a0" stroke-width="1.5"/><text x="495" y="114" text-anchor="middle" class="small">W/D</text>');
+    s.push('<circle cx="495" cy="200" r="22" fill="none" stroke="#8a94a0" stroke-width="1.5"/><text x="495" y="204" text-anchor="middle" class="small">WH</text>');
+    s.push('<rect x="270" y="270" width="36" height="28" fill="none" stroke="#8a94a0" stroke-width="1.5"/><text x="288" y="288" text-anchor="middle" class="small">Boiler</text>');
+
+    // labels
+    s.push('<text x="185" y="200" text-anchor="middle" class="lbl">LIVING ROOM</text>');
+    s.push('<text x="170" y="480" text-anchor="middle" class="lbl">BEDROOM 1</text><text x="170" y="500" text-anchor="middle" class="dim">14\' × 11\'</text>');
+    s.push('<text x="335" y="535" text-anchor="middle" class="small" transform="rotate(-90 335 535)">BR 1 Closet</text>');
+    s.push('<text x="660" y="230" text-anchor="middle" class="lbl">BEDROOM 3</text><text x="660" y="250" text-anchor="middle" class="dim">10\'9¾" × 11\'9"</text>');
+    s.push('<text x="590" y="355" text-anchor="middle" class="small">BR 3 Closet</text>');
+    s.push('<text x="640" y="520" text-anchor="middle" class="lbl">BEDROOM 2</text>');
+    s.push('<text x="495" y="485" text-anchor="middle" class="small" transform="rotate(-90 495 485)">BR 2 Closet</text>');
+    s.push('<text x="390" y="180" text-anchor="middle" class="small" transform="rotate(-90 390 180)">BATHROOM</text>');
+    s.push('<text x="495" y="300" text-anchor="middle" class="small" transform="rotate(-90 495 300)">WASHER / DRYER</text>');
+    s.push('<text x="400" y="380" text-anchor="middle" class="small">HALLWAY</text>');
+    s.push('<text x="535" y="560" text-anchor="middle" class="small" transform="rotate(-90 535 560)">STAIRS · MID-LEVEL LANDING</text>');
+    s.push("</svg>");
+    return s.join("");
+  }
+
+  return { upper: upper, lower: lower };
+})();
+
+</script>
 <script>
 (function(){
   "use strict";
@@ -365,10 +678,6 @@
     });
   });
 
-  // Floor plans
-  document.querySelectorAll(".plan .frame").forEach(function(fr){
-    fr.addEventListener("click", function(){ openLb([{src:fr.dataset.full, cap:fr.dataset.cap}], 0); });
-  });
 
   // Lightbox
   var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
@@ -390,6 +699,217 @@
   var tx = null;
   lb.addEventListener("touchstart", function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
   lb.addEventListener("touchend", function(e){ if (tx===null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50 && list.length>1) step(dx < 0 ? 1 : -1); tx = null; }, {passive:true});
+
+  // ---------- Floor plans (SVG) ----------
+  var PLANS = window.NorthupPlans;
+  var ROOM_PLAN_ID = {
+    "Upper Primary Bedroom": "u-primary",
+    "Upper Secondary Bedroom": "u-bed2",
+    "Lower Bedroom (14' × 11')": "l-br1",
+    "Lower Bedroom (mid-sized)": "l-br2",
+    "Lower Smallest Bedroom": "l-br3"
+  };
+  document.getElementById("planUpper").innerHTML = PLANS.upper({});
+  document.getElementById("planLower").innerHTML = PLANS.lower({});
+
+  // add mini floor-plan previews to room cards
+  grid.querySelectorAll(".room").forEach(function(card, i){
+    var r = rooms[i];
+    var pid = ROOM_PLAN_ID[r.name];
+    var svg = r.floor === "upper" ? PLANS.upper({highlight: pid}) : PLANS.lower({highlight: pid});
+    var a = document.createElement("a");
+    a.className = "fp-mini"; a.href = "#explorer";
+    a.setAttribute("aria-label", "See " + r.name + " on the interactive floor plan");
+    a.innerHTML = '<span class="fp-thumb">' + svg + '</span><span class="fp-cap">Location on the ' + (r.floor === "upper" ? "upper" : "lower") + ' level<small>Open in the interactive layout →</small></span>';
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      window.xpShow && window.xpShow(r.floor, pid, true);
+      document.getElementById("explorer").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    card.querySelector(".body").appendChild(a);
+  });
+
+  // ---------- Interactive floor plan explorer ----------
+  (function(){
+    var info = {
+      "u-primary": { name:"Upper Primary Bedroom", level:"Upper Level", size:"15'8\" × 11'1\" (about 174 sq ft)", bed:"California King bed", price:1150, photos:["020114612","020200098"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
+      "u-bed2": { name:"Upper Secondary Bedroom", level:"Upper Level", size:"13'2\" × 9'10\" (about 130 sq ft)", bed:"California King bed", price:1100, photos:["020252307","020301091","020309639"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
+      "l-br1": { name:"Lower Bedroom 1 (14' × 11')", level:"Lower Level", size:"14' × 11' (about 154 sq ft)", bed:"Queen bed", price:1150, photos:["002416591","002524831"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
+      "l-br2": { name:"Lower Bedroom 2 (mid-sized)", level:"Lower Level", size:"Mid-sized downstairs room", bed:"Queen bed", price:1000, photos:["002548629","002627334"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
+      "l-br3": { name:"Lower Bedroom 3 (smallest)", level:"Lower Level", size:"10'9¾\" × 11'9\" (about 127 sq ft)", bed:"Queen bed", price:900, photos:["003931255","003945900","002657724"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
+      "u-living": { name:"Living Room", level:"Upper Level", feats:["60\" TV","Dining area alongside"] },
+      "u-kitchen": { name:"Kitchen", level:"Upper Level", size:"8'10\" × 9'10\"", feats:["One of the two kitchens in the house"] },
+      "u-dining": { name:"Dining Area", level:"Upper Level", size:"8'7\" × 10'2\"", feats:["Next to the kitchen and living room"] },
+      "u-bath": { name:"Bathroom", level:"Upper Level", size:"6'8\" × 9'10\"", feats:["One of the two bathrooms in the house"] },
+      "u-hall": { name:"Hall", level:"Upper Level", size:"13'11\" × 6'3\"", feats:["Connects the bedrooms, bath, and living room"] },
+      "u-foyer": { name:"Foyer & Stairs", level:"Upper Level", size:"7'0\" × 2'10\"", feats:["Front entry and stairs"] },
+      "l-living": { name:"Lower Living Room", level:"Lower Level", feats:["Slider","Bay window"] },
+      "l-bath": { name:"Lower Bathroom", level:"Lower Level", feats:["One of the two bathrooms in the house"] },
+      "l-laundry": { name:"Washer / Dryer & Water Heater", level:"Lower Level", feats:["One of the two laundry rooms in the house"] },
+      "l-hall": { name:"Hallway", level:"Lower Level", feats:["Connects the lower-level rooms"] },
+      "l-stairs": { name:"Stairs & Mid-Level Landing", level:"Lower Level", feats:["Mid-level front door"] },
+      "l-br1closet": { name:"Bedroom 1 Closet", level:"Lower Level", feats:["Closet for Lower Bedroom 1"] },
+      "l-br2closet": { name:"Bedroom 2 Closet", level:"Lower Level", feats:["Closet for Lower Bedroom 2"] },
+      "l-br3closet": { name:"Bedroom 3 Closet", level:"Lower Level", feats:["Closet for Lower Bedroom 3"] }
+    };
+    var planEl = document.getElementById("xpPlan"), panel = document.getElementById("xpPanel");
+    var floor = "upper", locked = "u-primary", current = null;
+
+    function renderPanel(id){
+      var d = info[id]; if (!d || current === id) return; current = id;
+      var photos = d.photos || [];
+      var isKitchen = id === "u-kitchen";
+      if (isKitchen) photos = kitchenPhotos;
+      var photoHtml;
+      if (photos.length) {
+        photoHtml = '<div class="xp-photo"><img src="' + P(photos[0]) + '" alt="' + d.name + '"></div>' +
+          (photos.length > 1 ? '<div class="thumbs">' + photos.map(function(p, i){ return '<button type="button" class="' + (i===0?"active":"") + '" data-id="' + p + '" aria-label="Show photo ' + (i+1) + '"><img src="' + T(p) + '" alt="" loading="lazy"></button>'; }).join("") + '</div>' : '');
+      } else {
+        photoHtml = '<div class="xp-photo nophoto">' + (floor === "upper" ? PLANS.upper({highlight: id}) : PLANS.lower({highlight: id})) + '</div>';
+      }
+      var meta = [];
+      if (d.size) meta.push(d.size);
+      if (d.bed) meta.push(d.bed);
+      panel.innerHTML = photoHtml + '<div class="xp-body"><div class="lvl">' + d.level + (d.price ? " · Bedroom" : " · Shared space") + '</div><h3>' + d.name + '</h3>' +
+        (d.price ? '<div class="rate">$' + d.price.toLocaleString() + ' <small style="font-family:Inter,sans-serif;font-size:.85rem;color:var(--muted)">per month</small></div>' : '') +
+        (meta.length ? '<ul class="meta" style="margin-top:8px">' + meta.map(function(m){ return '<li>' + m + '</li>'; }).join("") + '</ul>' : '') +
+        '<ul class="feats">' + d.feats.map(function(f){ return '<li>' + f + '</li>'; }).join("") + '</ul>' +
+        (!photos.length ? '<p class="xp-hint">No photo of this space was provided.</p>' : '') +
+        '</div>';
+      var main = panel.querySelector(".xp-photo img");
+      panel.querySelectorAll(".thumbs button").forEach(function(b){
+        b.addEventListener("click", function(){
+          main.src = P(b.dataset.id);
+          panel.querySelectorAll(".thumbs button").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active");
+        });
+      });
+      if (main) panel.querySelector(".xp-photo").addEventListener("click", function(){
+        var cur = main.getAttribute("src");
+        openLb(photos.map(function(p){ return {src:P(p), cap:d.name + (d.price ? " · $" + d.price.toLocaleString() + "/mo" : "")}; }), Math.max(0, photos.map(P).indexOf(cur)));
+      });
+    }
+
+    function markSelected(id){
+      planEl.querySelectorAll(".fp-room").forEach(function(p){
+        var sel = p.dataset.room === id;
+        if (sel) p.style.fill = "#e9a98f"; else p.style.removeProperty("fill");
+        p.style.stroke = sel ? "#b5654a" : "none";
+        p.style.strokeWidth = sel ? "4" : "0";
+      });
+    }
+
+    function renderFloor(){
+      planEl.innerHTML = floor === "upper" ? PLANS.upper({}) : PLANS.lower({});
+      current = null;
+      planEl.querySelectorAll(".fp-room").forEach(function(p){
+        var id = p.dataset.room;
+        p.addEventListener("mouseenter", function(){ renderPanel(id); });
+        p.addEventListener("click", function(){ locked = id; renderPanel(id); markSelected(id); });
+      });
+      planEl.addEventListener("mouseleave", function(){ renderPanel(locked); markSelected(locked); });
+      renderPanel(locked); markSelected(locked);
+    }
+
+    function setFloor(f){
+      floor = f;
+      locked = f === "upper" ? "u-primary" : "l-br1";
+      document.querySelectorAll("[data-xp-floor]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.xpFloor === f)); });
+      renderFloor();
+    }
+    document.querySelectorAll("[data-xp-floor]").forEach(function(b){ b.addEventListener("click", function(){ setFloor(b.dataset.xpFloor); }); });
+    window.xpShow = function(f, id){ floor = f; locked = id; document.querySelectorAll("[data-xp-floor]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.xpFloor === f)); }); renderFloor(); };
+    renderFloor();
+  })();
+
+
+  // ---------- Location & neighborhood map ----------
+  (function(){
+    var HOME = [41.4411633, -71.5007547];
+    var BIKE_PATH = [[41.438708, -71.486706], [41.438706, -71.486734], [41.4387, -71.486862], [41.438697, -71.486958], [41.4387, -71.487024], [41.438707, -71.487079], [41.438721, -71.487141], [41.438738, -71.487193], [41.43876, -71.487246], [41.438811, -71.487358], [41.438928, -71.487622], [41.438981, -71.487828], [41.439028, -71.4882], [41.439163, -71.488792], [41.439251, -71.489278], [41.439278, -71.489438], [41.439307, -71.489536], [41.439343, -71.489613], [41.439396, -71.489786], [41.43942, -71.489977], [41.439402, -71.490653], [41.439354, -71.491106], [41.439313, -71.491491], [41.439227, -71.492515], [41.439209, -71.492682], [41.43918, -71.493045], [41.439101, -71.49375], [41.439094, -71.493815], [41.438965, -71.495089], [41.438941, -71.495362], [41.438854, -71.496252], [41.438838, -71.496468], [41.438828, -71.496726], [41.438828, -71.4969], [41.438842, -71.497181], [41.438895, -71.49758], [41.438952, -71.49785], [41.439041, -71.498161], [41.439138, -71.498432], [41.439161, -71.498496], [41.439208, -71.498576], [41.439243, -71.498635], [41.439369, -71.498823], [41.439432, -71.498919], [41.439498, -71.499017], [41.439811, -71.499389], [41.439943, -71.499539], [41.440079, -71.499698], [41.440297, -71.49995], [41.440344, -71.500005], [41.440406, -71.500061], [41.440468, -71.500105], [41.440601, -71.500175], [41.440677, -71.500209], [41.441021, -71.500338], [41.441115, -71.50036], [41.441182, -71.500364], [41.44143, -71.500355], [41.441674, -71.500353], [41.441805, -71.500308], [41.441864, -71.500281], [41.442037, -71.500193], [41.442237, -71.500105], [41.443965, -71.499142], [41.444617, -71.498791], [41.445354, -71.498422], [41.445522, -71.498358], [41.445899, -71.498236], [41.447323, -71.498031], [41.447537, -71.498031], [41.447969, -71.49808], [41.448026, -71.498132]];
+    var SPOTS = [
+      { id:"bike", name:"William C. O'Neill Bike Path", cat:"Bike path", kind:"path", note:"The house is right on the South County bike path.", dist:"About 30 m from the house", url:null },
+      { id:"downtown", name:"Downtown Wakefield", cat:"Neighborhood", kind:"zone", note:"Main Street restaurants, bars, and shops.", dist:"About a 9-minute walk (0.7 km)", url:null, ll:[41.4373240, -71.5014469] },
+      { id:"s1", n:1, name:"Birch & Bay", cat:"Restaurant", kind:"food", note:"Roofdeck coastal kitchen · 323 Main Street", dist:"About an 8-minute walk (0.6 km)", url:"https://www.birchandbayri.com/", ll:[41.4388890, -71.4989230] },
+      { id:"s2", n:2, name:"Mews Tavern", cat:"Restaurant & bar", kind:"food", note:"Restaurant and craft beer bar · 456 Main Street", dist:"About a 10-minute walk (0.8 km)", url:"https://www.mewstavern.com/", ll:[41.4360183, -71.5025241] },
+      { id:"s3", n:3, name:"New Wave Kitchen", cat:"Restaurant", kind:"food", note:"359 Main Street", dist:"About an 8-minute walk (0.6 km)", url:"https://newwavekitchenri.com/", ll:[41.4380605, -71.4999839] },
+      { id:"s4", n:4, name:"Caf Bar", cat:"Café & bar", kind:"cafe", note:"Coffee, café, and bar · 396 Main Street", dist:"About a 10-minute walk (0.7 km)", url:"https://www.cafbarri.com/", ll:[41.4371241, -71.5007166] },
+      { id:"s5", n:5, name:"Craft Café", cat:"Coffee & art", kind:"cafe", note:"Coffee house and creative art studio · 213 Robinson Street", dist:"About a 10-minute walk (0.8 km)", url:"https://craftcaferi.com/", ll:[41.4386401, -71.4967401] },
+      { id:"s6", n:6, name:"Purslane", cat:"Restaurant", kind:"food", note:"318 Main Street", dist:"About an 8-minute walk (0.6 km)", url:"https://www.purslane-ri.com/", ll:[41.4387311, -71.4986269] },
+      { id:"s7", n:7, name:"Duck Press", cat:"Restaurant & bar", kind:"food", note:"333 Main Street", dist:"About an 8-minute walk (0.6 km)", url:"https://duckpressri.com/", ll:[41.4386197, -71.4995702] },
+      { id:"s8", n:8, name:"Whalers Brewing Company", cat:"Brewery tap room", kind:"food", note:"Palisades Mill campus · 1174 Kingstown Road", dist:"About an 8-minute bike ride (1.9 km)", url:"https://whalers.com/", ll:[41.4503893, -71.4961207] },
+      { id:"s9", n:9, name:"South County Bread Company", cat:"Bakery & coffee", kind:"cafe", note:"Sourdough bakery and coffee · 333 Main Street", dist:"About an 8-minute walk (0.6 km)", url:"https://www.southcountybread.com/", ll:[41.4385165, -71.4994487] }
+    ];
+    var COLORS = { food:"#b5654a", cafe:"#3d6b7a", path:"#2e8b57", zone:"#3d6b7a" };
+    var listEl = document.getElementById("spotList");
+    var mapEl = document.getElementById("map");
+
+    function linkHtml(s){ return s.url ? '<a href="' + s.url + '" target="_blank" rel="noopener">Visit website ↗</a>' : ''; }
+    function popupHtml(title, s){
+      return '<div class="pp"><span class="cat">' + s.cat + '</span><b>' + title + '</b><div>' + s.note + '</div><div class="d">' + s.dist + '</div>' + linkHtml(s) + '</div>';
+    }
+
+    // cards
+    SPOTS.forEach(function(s){
+      var card = document.createElement("div");
+      card.className = "spot"; card.dataset.id = s.id; card.tabIndex = 0; card.setAttribute("role", "button");
+      var badge = s.n ? String(s.n) : (s.kind === "path" ? "🚲" : "◆");
+      card.innerHTML = '<div class="num" style="background:' + COLORS[s.kind] + '">' + badge + '</div><div><h3>' + s.name + '</h3><p>' + s.cat + ' · ' + s.dist + '</p>' + linkHtml(s) + '</div>';
+      var go = function(){ focusSpot(s.id); };
+      card.addEventListener("click", function(e){ if (e.target.closest("a")) return; go(); });
+      card.addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a")) { e.preventDefault(); go(); } });
+      listEl.appendChild(card);
+    });
+
+    if (typeof L === "undefined") { mapEl.innerHTML = '<div class="map-fallback">The map could not load. See the list of nearby spots.</div>'; return; }
+    mapEl.innerHTML = "";
+    var map = L.map("map", { scrollWheelZoom:false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    // bike path: highlighted polyline from OpenStreetMap geometry
+    L.polyline(BIKE_PATH, { color:"#ffffff", weight:10, opacity:.9 }).addTo(map);
+    var path = L.polyline(BIKE_PATH, { color:"#2e8b57", weight:6, opacity:.95 }).addTo(map);
+    var bikeSpot = SPOTS[0];
+    path.bindTooltip("William C. O'Neill Bike Path", { sticky:true });
+    path.bindPopup(popupHtml(bikeSpot.name, bikeSpot));
+
+    // downtown zone
+    var downtown = SPOTS[1];
+    var zone = L.circle(downtown.ll, { radius:230, color:"#3d6b7a", weight:2, dashArray:"6 6", fillColor:"#3d6b7a", fillOpacity:.16 }).addTo(map);
+    zone.bindTooltip("Downtown Wakefield", { permanent:false });
+    zone.bindPopup(popupHtml(downtown.name, downtown));
+    var zoneLabel = L.marker(downtown.ll, { interactive:false, icon:L.divIcon({ className:"", html:'<div style="font:700 12px Inter,sans-serif;color:#1d3557;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:999px;white-space:nowrap;transform:translate(-50%,60px);display:inline-block">Downtown Wakefield</div>', iconSize:[0,0] }) }).addTo(map);
+
+    // home
+    var home = L.marker(HOME, { zIndexOffset:1000, icon:L.divIcon({ className:"", html:'<div class="pin home"><span>⌂</span></div>', iconSize:[40,40], iconAnchor:[20,20], popupAnchor:[0,-20] }) }).addTo(map);
+    home.bindPopup('<div class="pp"><span class="cat">The house</span><b>40 Northup St</b><div>Wakefield, South Kingstown, RI 02879</div><div class="d">5 bedrooms · 2 baths · 2 kitchens · 2 laundry · 5 parking</div></div>');
+    home.bindTooltip("40 Northup St", { permanent:true, direction:"right", offset:[18,0] });
+
+    var markers = { bike:path, downtown:zone };
+    SPOTS.filter(function(s){ return s.n; }).forEach(function(s){
+      var m = L.marker(s.ll, { icon:L.divIcon({ className:"", html:'<div class="pin" style="background:' + COLORS[s.kind] + '"><span>' + s.n + '</span></div>', iconSize:[30,30], iconAnchor:[15,30], popupAnchor:[0,-28] }) }).addTo(map);
+      m.bindPopup(popupHtml(s.name, s));
+      m.bindTooltip(s.name, { direction:"top", offset:[0,-28] });
+      markers[s.id] = m;
+    });
+
+    var bounds = L.latLngBounds([HOME].concat(BIKE_PATH, SPOTS.filter(function(s){ return s.ll; }).map(function(s){ return s.ll; })));
+    map.fitBounds(bounds, { padding:[30,30] });
+    setTimeout(function(){ home.openPopup(); }, 400);
+
+    function focusSpot(id){
+      listEl.querySelectorAll(".spot").forEach(function(c){ c.classList.toggle("active", c.dataset.id === id); });
+      var m = markers[id];
+      if (id === "bike") { map.fitBounds(path.getBounds(), { padding:[30,30] }); path.openPopup(path.getBounds().getCenter()); }
+      else if (id === "downtown") { map.setView(downtown.ll, 16); zone.openPopup(); }
+      else { map.setView(m.getLatLng(), 17); m.openPopup(); }
+      if (window.innerWidth <= 960) mapEl.scrollIntoView({ behavior:"smooth", block:"center" });
+    }
+  })();
+
 })();
 </script>
 </body>
