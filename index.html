@@ -252,7 +252,6 @@
       <button class="chip" data-floor="lower" aria-pressed="false">Lower Level</button>
     </div>
     <div class="rooms" id="roomGrid"><!-- rendered by JS --></div>
-    <p class="note">Room photos are grouped by level. Which photo belongs to which individual bedroom hasn't been confirmed yet.</p>
   </div>
 </section>
 
@@ -288,7 +287,7 @@
       <div class="plan">
         <div class="frame" id="planLower"></div>
         <h3>Lower Level</h3>
-        <p>Bedroom 1 (14' × 11', Queen), Bedroom 2 (Queen), Bedroom 3 (10'9¾" × 11'9", Queen), bathroom, living room with slider and bay window, and washer/dryer.</p>
+        <p>Bedroom 3 (front-left, Queen), Bedroom 4 (front-right, 14' × 11', Queen), Bedroom 5 (back-right, 10'9¾" × 11'9", Queen), bathroom, living room with slider and bay window, and washer/dryer.</p>
       </div>
     </div>
   </div>
@@ -505,84 +504,102 @@ window.NorthupPlans = (function () {
     opts = opts || {};
     var hi = opts.highlight;
     var s = [];
-    s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 680" class="fp-svg" role="img" aria-label="Lower level floor plan">');
+    s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 540" class="fp-svg" role="img" aria-label="Lower level floor plan">');
     s.push('<style>.fp-svg text{font-family:Inter,system-ui,sans-serif;fill:#1d3557}.fp-svg .lbl{font-size:17px;font-weight:600}.fp-svg .dim{font-size:13px;fill:#5b6670}.fp-svg .small{font-size:12px;fill:#5b6670}.fp-svg .ttl{font-size:20px;font-weight:700;letter-spacing:.08em}.fp-room{transition:fill .18s}.fp-svg text,.fp-svg line,.fp-svg path,.fp-svg rect,.fp-svg ellipse,.fp-svg circle,.fp-svg g{pointer-events:none}.fp-svg .fp-room{pointer-events:all}</style>');
-    s.push('<rect width="820" height="680" fill="#ffffff"/>');
-    s.push('<text x="410" y="36" text-anchor="middle" class="ttl">LOWER LEVEL</text>');
-
+    s.push('<rect width="820" height="540" fill="#ffffff"/>');
+    s.push('<text x="410" y="34" text-anchor="middle" class="ttl">LOWER LEVEL</text>');
     function room(id, pts, fill, bed) {
       return '<polygon class="fp-room' + (bed ? " is-bed" : "") + '" data-room="' + id + '" points="' + poly(pts) + '" fill="' + (hi === id ? HILITE : fill) + '" style="cursor:pointer"/>';
     }
-    s.push(room("l-living", [[40,60],[330,60],[330,330],[40,330]], FILL_SHARED));
-    s.push(room("l-br1", [[40,330],[370,330],[370,640],[40,640]], FILL_BED, true));
-    s.push(room("l-br1closet", [[300,420],[370,420],[370,640],[300,640]], "#efe7d8"));
-    s.push(room("l-bath", [[330,60],[450,60],[450,250],[330,250]], FILL_SHARED));
-    s.push(room("l-laundry", [[450,60],[540,60],[540,420],[450,420]], FILL_UTIL));
-    s.push(room("l-hall", [[330,250],[450,250],[450,420],[540,420],[540,470],[370,470],[370,330],[330,330]], "#f7f7f5"));
-    s.push(room("l-stairs", [[370,470],[540,470],[540,640],[370,640]], "#f7f7f5"));
-    s.push(room("l-br3", [[540,130],[780,130],[780,400],[540,400]], FILL_BED, true));
-    s.push(room("l-br3closet", [[540,300],[640,300],[640,400],[540,400]], "#efe7d8"));
-    s.push(room("l-br2closet", [[450,420],[540,420],[540,540],[450,540]], "#efe7d8"));
-    s.push(room("l-br2", [[540,400],[780,400],[780,640],[450,640],[450,540],[540,540]], FILL_BED, true));
-
-    var walls = [
-      [[40,60],[540,60]], [[40,60],[40,640]], [[40,640],[780,640]], [[780,130],[780,640]], [[540,130],[780,130]],
-      [[540,60],[540,130]],
-      [[330,60],[330,330]], [[450,60],[450,640]], [[540,130],[540,640]],
-      [[330,250],[450,250]], [[450,420],[540,420]], [[370,470],[450,470]],
-      [[40,330],[370,330]], [[370,330],[370,640]], [[300,420],[370,420]], [[300,420],[300,640]],
-      [[540,400],[780,400]], [[540,300],[640,300]], [[640,300],[640,400]],
-      [[450,540],[540,540]]
-    ];
-    s.push('<g stroke="' + WALL + '" stroke-width="8" stroke-linecap="square">' + walls.map(function (w) { return '<line x1="' + w[0][0] + '" y1="' + w[0][1] + '" x2="' + w[1][0] + '" y2="' + w[1][1] + '"/>'; }).join("") + "</g>");
-    // chimney / boiler mass
-    s.push('<rect x="318" y="250" width="24" height="30" fill="#1d3557"/>');
-
-    // doors
-    s.push(gap(300, 330, 340, 330)); s.push(door(300, 330, 40, 0, 90));        // BR1 from living
-    s.push(gap(330, 270, 330, 310));                                          // living to hall area
-    s.push(gap(600, 400, 640, 400));                                          // BR3 closet/BR3 entry
-    s.push(gap(540, 230, 540, 270)); s.push(door(540, 270, 40, -90, 180));     // BR3 door
-    s.push(gap(450, 470, 450, 510)); s.push(door(450, 510, 40, -90, 0));       // BR2 closet entry
-    s.push(gap(370, 580, 370, 620));                                          // mid-level front door
-    s.push(gap(450, 130, 450, 170));                                          // bath door
-
+    // hallway base (everything not covered by a room reads as hallway)
+    s.push(room("l-hall", [[51.7,59.6],[547.6,59.6],[547.6,50.0],[579.0,50.0],[579.0,59.6],[772.9,59.6],[772.9,501.0],[51.7,501.0]], "#f7f7f5"));
+    // rooms
+    s.push(room("l-living", [[51.7,59.6],[298.5,59.6],[298.5,189.5],[301.6,189.5],[301.6,219.4],[352.5,219.4],[352.5,244.7],[246.8,244.7],[239.1,249.6],[178.6,279.2],[178.6,306.0],[51.7,306.0]], FILL_SHARED));
+    s.push(room("l-br1", [[51.7,306.0],[172.0,306.0],[172.0,280.7],[178.6,279.2],[279.3,320.2],[289.7,324.4],[289.7,496.4],[51.7,496.4]], FILL_BED, true));
+    s.push(room("l-br1closet", [[289.7,325.5],[339.1,345.4],[339.1,496.4],[289.7,496.4]], "#efe7d8"));
+    s.push(room("l-bath", [[352.5,59.6],[423.8,59.6],[423.8,219.4],[352.5,219.4]], FILL_SHARED));
+    s.push(room("l-laundry", [[429.9,59.6],[493.2,59.6],[493.2,202.5],[429.9,202.5]], FILL_UTIL));
+    s.push(room("l-br3", [[579.0,59.6],[772.9,59.6],[772.9,324.0],[682.8,324.0],[682.8,278.8],[579.0,278.8]], FILL_BED, true));
+    s.push(room("l-br3closet", [[682.8,278.8],[772.9,278.8],[772.9,324.0],[682.8,324.0]], "#efe7d8"));
+    s.push(room("l-br2closet", [[413.5,294.5],[468.2,294.5],[468.2,445.5],[413.5,445.5]], "#efe7d8"));
+    s.push(room("l-br2", [[482.4,359.6],[584.7,359.6],[584.7,278.8],[682.8,278.8],[682.8,324.0],[772.9,324.0],[772.9,501.0],[482.4,501.0]], FILL_BED, true));
+    s.push(room("l-stairs", [[346.0,361.5],[406.9,361.5],[406.9,496.4],[346.0,496.4]], "#f7f7f5"));
+    var walls = [[[36.0,50.0],[547.6,50.0]],[[579.0,50.0],[784.0,50.0]],[[784.0,50.0],[784.0,512.1]],[[784.0,512.1],[36.0,512.1]],[[36.0,512.1],[36.0,50.0]],[[547.6,50.0],[547.6,59.6]],[[579.0,50.0],[579.0,59.6]],[[298.5,59.6],[298.5,189.5]],[[352.5,59.6],[352.5,221.7]],[[301.6,189.5],[352.5,189.5]],[[423.8,59.6],[423.8,221.7]],[[429.9,59.6],[429.9,202.5]],[[429.9,202.5],[493.2,202.5]],[[493.2,59.6],[493.2,202.5]],[[352.5,221.7],[352.5,244.7]],[[352.5,244.7],[246.8,244.7]],[[246.8,244.7],[239.1,249.6]],[[239.1,249.6],[345.6,290.6]],[[345.6,290.6],[345.6,287.2]],[[51.7,306.0],[178.6,306.0]],[[178.6,306.0],[178.6,278.0]],[[51.7,306.0],[172.0,306.0]],[[172.0,306.0],[172.0,280.7]],[[172.0,280.7],[178.6,279.2]],[[178.6,279.2],[279.3,320.2]],[[289.7,325.5],[339.1,345.4]],[[339.1,345.4],[339.1,496.4]],[[289.7,325.5],[289.7,496.4]],[[572.5,59.6],[572.5,217.8]],[[579.0,59.6],[579.0,217.8]],[[572.5,273.0],[579.0,273.0]],[[549.9,273.0],[549.9,278.8]],[[549.9,278.8],[682.8,278.8]],[[579.0,273.0],[682.8,273.0]],[[682.8,278.8],[682.8,324.0]],[[682.8,324.0],[772.9,324.0]],[[482.4,359.6],[584.7,359.6]],[[584.7,359.6],[584.7,278.8]],[[584.7,359.6],[584.7,501.0]],[[406.9,287.2],[475.9,287.2]],[[475.9,287.2],[475.9,294.5]],[[413.5,294.5],[468.2,294.5]],[[468.2,294.5],[468.2,445.5]],[[468.2,445.5],[413.5,445.5]],[[413.5,445.5],[413.5,294.5]],[[475.9,359.6],[482.4,359.6]],[[339.1,359.6],[346.0,359.6]],[[346.0,359.6],[346.0,496.4]],[[406.9,451.6],[406.9,496.4]],[[406.9,451.6],[468.2,451.6]]];
+    s.push('<g stroke="' + WALL + '" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter">' + walls.map(function (w) { return '<line x1="' + w[0][0] + '" y1="' + w[0][1] + '" x2="' + w[1][0] + '" y2="' + w[1][1] + '"/>'; }).join("") + "</g>");
+    // doorways + doors
+    s.push(gap(244.8,189.5,294.7,189.5));
+    s.push(door(241.0,189.5,42.2,0,0));
+    s.push('<line x1="181.2" y1="280.3" x2="236.4" y2="302.5" stroke="#ffffff" stroke-width="8"/>');
+    s.push(door(181.2,280.3,57.5,22,112));
+    s.push(gap(572.5,218.6,572.5,267.7));
+    s.push(gap(579.0,218.6,579.0,267.7));
+    s.push(door(575.5,218.6,49.0,-90,0));
+    s.push(gap(497.8,359.6,547.6,359.6));
+    s.push(door(497.8,359.6,46.0,0,-90));
+    s.push(gap(356.7,221.7,403.9,221.7));
+    s.push('<path d="M493.2 73.0 L508.5 83.5 L493.2 94.0 M493.2 94.0 L508.5 104.6 L493.2 115.1" fill="none" stroke="#5b6670" stroke-width="1.8"/>');
+    s.push('<path d="M493.2 137.8 L508.5 148.4 L493.2 159.1 M493.2 159.1 L508.5 169.7 L493.2 180.3" fill="none" stroke="#5b6670" stroke-width="1.8"/>');
+    s.push('<path d="M289.7 348.1 L305.0 357.7 L289.7 367.2 M289.7 367.2 L305.0 376.8 L289.7 386.4" fill="none" stroke="#5b6670" stroke-width="1.8"/>');
+    s.push('<path d="M289.7 415.2 L305.0 424.8 L289.7 434.4 M289.7 434.4 L305.0 443.9 L289.7 453.5" fill="none" stroke="#5b6670" stroke-width="1.8"/>');
+    s.push(gap(472.1,362.3,472.1,399.9));
+    s.push(gap(482.4,362.3,482.4,399.9));
+    s.push('<path d="M682.8 283.0 L694.3 287.3 L682.8 291.6 M682.8 291.6 L694.3 295.9 L682.8 300.2" fill="none" stroke="#5b6670" stroke-width="1.8"/>');
+    s.push('<path d="M682.8 302.1 L694.3 306.4 L682.8 310.8 M682.8 310.8 L694.3 315.1 L682.8 319.4" fill="none" stroke="#5b6670" stroke-width="1.8"/>');
     // windows
-    s.push(win(40, 120, 40, 200));        // slider, living room
-    s.push('<text x="30" y="160" text-anchor="middle" class="small" transform="rotate(-90 30 160)">SLIDER</text>');
-    s.push(win(140, 60, 240, 60));        // bay window
-    s.push('<path d="M140 60 L160 46 L220 46 L240 60" fill="#dff0f8" stroke="#5aa0c8" stroke-width="2"/>');
-    s.push(win(40, 470, 40, 560));        // BR1
-    s.push(win(180, 640, 270, 640));      // BR1
-    s.push(win(580, 640, 680, 640));      // BR2
-    s.push(win(780, 230, 780, 290));      // BR3
-    s.push(win(470, 60, 510, 60));        // laundry
-
+    s.push(win(132.2,50.0,212.3,59.6));
+    s.push('<path d="M137.5 50.0 L145.2 43.1 L198.9 43.1 L206.5 50.0" fill="#dff0f8" stroke="#5aa0c8" stroke-width="2"/>');
+    s.push(win(36.0,147.7,51.7,260.4));
+    s.push('<text x="25.7" y="204.4" text-anchor="middle" class="small" transform="rotate(-90 25.7 204.4)">SLIDER</text>');
+    s.push(win(374.0,50.0,410.0,59.6));
+    s.push(win(682.8,50.0,753.0,59.6));
+    s.push(win(772.9,94.1,784.0,148.9));
+    s.push(win(772.9,363.1,784.0,417.9));
+    s.push(win(36.0,365.8,51.7,420.2));
+    s.push(win(139.1,496.4,221.1,512.1));
+    s.push(win(600.8,501.0,687.4,512.1));
     // stairs
-    var st = [];
-    for (var i = 0; i < 8; i++) st.push('<line x1="' + (385 + i * 18) + '" y1="485" x2="' + (385 + i * 18) + '" y2="630" stroke="#8a94a0" stroke-width="1.5"/>');
-    s.push(st.join(""));
-
+    s.push('<rect x="346.0" y="361.5" width="60.9" height="90.1" fill="#e9ecef" stroke="none"/>');
+    s.push('<line x1="348.3" y1="367.3" x2="405.0" y2="367.3" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<line x1="348.3" y1="377.3" x2="405.0" y2="377.3" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<line x1="348.3" y1="387.2" x2="405.0" y2="387.2" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<line x1="348.3" y1="397.2" x2="405.0" y2="397.2" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<line x1="348.3" y1="407.1" x2="405.0" y2="407.1" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<line x1="348.3" y1="417.1" x2="405.0" y2="417.1" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<line x1="348.3" y1="427.1" x2="405.0" y2="427.1" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<line x1="348.3" y1="437.0" x2="405.0" y2="437.0" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<line x1="348.3" y1="447.0" x2="405.0" y2="447.0" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push(gap(387.4,501.0,387.4,512.1));
     // fixtures
-    s.push('<rect x="350" y="90" width="40" height="120" rx="14" fill="none" stroke="#8a94a0" stroke-width="1.5"/>'); // tub
-    s.push('<ellipse cx="420" cy="90" rx="14" ry="12" fill="none" stroke="#8a94a0" stroke-width="1.5"/>');
-    s.push('<rect x="465" y="90" width="60" height="40" fill="none" stroke="#8a94a0" stroke-width="1.5"/><text x="495" y="114" text-anchor="middle" class="small">W/D</text>');
-    s.push('<circle cx="495" cy="200" r="22" fill="none" stroke="#8a94a0" stroke-width="1.5"/><text x="495" y="204" text-anchor="middle" class="small">WH</text>');
-    s.push('<rect x="270" y="270" width="36" height="28" fill="none" stroke="#8a94a0" stroke-width="1.5"/><text x="288" y="288" text-anchor="middle" class="small">Boiler</text>');
-
+    s.push('<rect x="311.9" y="89.5" width="38.3" height="92.0" fill="none" stroke="#8a94a0" stroke-width="1.5" rx="10"/>');
+    s.push('<ellipse cx="403.9" cy="89.5" rx="22" ry="16" fill="none" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<rect x="301.9" y="53.1" width="47.9" height="28.7" fill="#f4f4f2" stroke="#8a94a0" stroke-width="1.2"/>');
+    s.push('<text x="325.7" y="71.5" text-anchor="middle" class="small">water main</text>');
+    s.push('<rect x="434.5" y="64.6" width="53.6" height="128.4" fill="none" stroke="#8a94a0" stroke-width="1.2"/>');
+    s.push('<text x="461.4" y="118.2" text-anchor="middle" class="small">W/D</text>');
+    s.push('<circle cx="461.4" cy="171.9" r="20" fill="none" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<text x="461.4" y="174.2" text-anchor="middle" class="small">WH</text>');
+    s.push('<rect x="256.3" y="194.8" width="49.8" height="33.7" fill="none" stroke="#8a94a0" stroke-width="1.5"/>');
+    s.push('<text x="281.2" y="214.8" text-anchor="middle" class="small">Boiler</text>');
+    s.push('<rect x="311.9" y="215.9" width="26.8" height="28.7" fill="#1d3557" stroke="none"/>');
+    s.push('<rect x="776.7" y="191.4" width="6.9" height="31.8" fill="#1d3557" stroke="none"/>');
     // labels
-    s.push('<text x="185" y="200" text-anchor="middle" class="lbl">LIVING ROOM</text>');
-    s.push('<text x="170" y="480" text-anchor="middle" class="lbl">BEDROOM 1</text><text x="170" y="500" text-anchor="middle" class="dim">14\' × 11\'</text>');
-    s.push('<text x="335" y="535" text-anchor="middle" class="small" transform="rotate(-90 335 535)">BR 1 Closet</text>');
-    s.push('<text x="660" y="230" text-anchor="middle" class="lbl">BEDROOM 3</text><text x="660" y="250" text-anchor="middle" class="dim">10\'9¾" × 11\'9"</text>');
-    s.push('<text x="590" y="355" text-anchor="middle" class="small">BR 3 Closet</text>');
-    s.push('<text x="640" y="520" text-anchor="middle" class="lbl">BEDROOM 2</text>');
-    s.push('<text x="495" y="485" text-anchor="middle" class="small" transform="rotate(-90 495 485)">BR 2 Closet</text>');
-    s.push('<text x="390" y="180" text-anchor="middle" class="small" transform="rotate(-90 390 180)">BATHROOM</text>');
-    s.push('<text x="495" y="300" text-anchor="middle" class="small" transform="rotate(-90 495 300)">WASHER / DRYER</text>');
-    s.push('<text x="400" y="380" text-anchor="middle" class="small">HALLWAY</text>');
-    s.push('<text x="535" y="560" text-anchor="middle" class="small" transform="rotate(-90 535 560)">STAIRS · MID-LEVEL LANDING</text>');
-    s.push("</svg>");
+    s.push('<text x="152.9" y="129.7" text-anchor="middle" class="lbl">LIVING ROOM</text>');
+    s.push('<text x="152.9" y="440.1" text-anchor="middle" class="lbl">BEDROOM 3</text>');
+    s.push('<text x="152.9" y="457.3" text-anchor="middle" class="dim">Queen · $1,000/mo</text>');
+    s.push('<text x="674.0" y="424.8" text-anchor="middle" class="lbl">BEDROOM 4</text>');
+    s.push('<text x="695.1" y="442.0" text-anchor="middle" class="dim">14&#39; × 11&#39; · Queen · $1,150/mo</text>');
+    s.push('<text x="674.0" y="148.9" text-anchor="middle" class="lbl">BEDROOM 5</text>');
+    s.push('<text x="674.0" y="166.1" text-anchor="middle" class="dim">10&#39;9¾&#34; × 11&#39;9&#34;</text>');
+    s.push('<text x="674.0" y="181.4" text-anchor="middle" class="dim">Queen · $900/mo</text>');
+    s.push('<text x="314.6" y="455.4" text-anchor="middle" class="small" transform="rotate(-90 314.6 455.4)">BR 3 CLOSET</text>');
+    s.push('<text x="441.0" y="375.0" text-anchor="middle" class="small" transform="rotate(-90 441.0 375.0)">BR 4 CLOSET</text>');
+    s.push('<text x="731.5" y="309.8" text-anchor="middle" class="small">BR 5 CLOSET</text>');
+    s.push('<text x="390.5" y="156.5" text-anchor="middle" class="small" transform="rotate(-90 390.5 156.5)">BATHROOM</text>');
+    s.push('<text x="409.6" y="256.2" text-anchor="middle" class="small">HALLWAY</text>');
+    s.push('<text x="376.3" y="424.8" text-anchor="middle" class="small" transform="rotate(-90 376.3 424.8)">STAIRS</text>');
+    s.push('<text x="376.3" y="478.4" text-anchor="middle" class="small">MID-LEVEL</text>');
+    s.push('<text x="376.3" y="491.8" text-anchor="middle" class="small">LANDING</text>');
+    s.push('</svg>');
     return s.join("");
   }
 
@@ -600,13 +617,14 @@ window.NorthupPlans = (function () {
   var lowerPhotos = ["002416591","002524831","002548629","002627334","002657724","002720144","002812524","003931255","003945900"];
   var upperPhotos = ["020114612","020200098","020252307","020301091","020309639"];
   var kitchenPhotos = ["020838329","020847626","020851516"];
+  var photoRoom = {"002416591": "Bedroom 5", "002524831": "Bedroom 5", "002540677": "Bedroom 5", "002548629": "Bedroom 5", "002627334": "Bedroom 4", "002657724": "Bedroom 4", "002720144": "Bedroom 4", "002812524": "Bedroom 4", "003931255": "Bedroom 3", "003945900": "Bedroom 3", "020114612": "Bedroom 1", "020200098": "Bedroom 1", "020252307": "Bedroom 2", "020301091": "Bedroom 2", "020309639": "Bedroom 2"};
 
   var rooms = [
-    { name:"Upper Primary Bedroom", floor:"upper", level:"Upper Level", size:"15'8\" × 11'1\" (about 174 sq ft)", bed:"California King bed", price:1150, photos:["020114612","020200098"] },
-    { name:"Lower Bedroom (14' × 11')", floor:"lower", level:"Lower Level", size:"14' × 11' (about 154 sq ft)", bed:"Queen bed", price:1150, photos:["002416591","002524831"] },
-    { name:"Upper Secondary Bedroom", floor:"upper", level:"Upper Level", size:"13'2\" × 9'10\" (about 130 sq ft)", bed:"California King bed", price:1100, photos:["020252307","020301091","020309639"] },
-    { name:"Lower Bedroom (mid-sized)", floor:"lower", level:"Lower Level", size:"Mid-sized downstairs room", bed:"Queen bed", price:1000, photos:["002548629","002627334"] },
-    { name:"Lower Smallest Bedroom", floor:"lower", level:"Lower Level", size:"10'9¾\" × 11'9\" (about 127 sq ft) · Bedroom 3 on plan", bed:"Queen bed", price:900, photos:["003931255","003945900","002657724"] }
+    { name:"Bedroom 1 — Upper Primary", floor:"upper", level:"Upper Level", size:"15'8\" × 11'1\" (about 174 sq ft)", bed:"California King bed", price:1150, photos:["020114612","020200098"] },
+    { name:"Bedroom 4 — Lower Front-Right", floor:"lower", level:"Lower Level", size:"14' × 11' (about 154 sq ft)", bed:"Queen bed", price:1150, photos:["002627334","002657724","002720144","002812524"] },
+    { name:"Bedroom 2 — Upper Secondary", floor:"upper", level:"Upper Level", size:"13'2\" × 9'10\" (about 130 sq ft)", bed:"California King bed", price:1100, photos:["020252307","020301091","020309639"] },
+    { name:"Bedroom 3 — Lower Front-Left", floor:"lower", level:"Lower Level", size:"Front-left downstairs room", bed:"Queen bed", price:1000, photos:["003931255","003945900"] },
+    { name:"Bedroom 5 — Lower Back-Right", floor:"lower", level:"Lower Level", size:"10'9¾\" × 11'9\" (about 127 sq ft)", bed:"Queen bed", price:900, photos:["002416591","002524831","002540677","002548629"] }
   ];
   var included = ["50\" TV","Sealy memory foam mattress","Desk","Closet"];
 
@@ -652,8 +670,8 @@ window.NorthupPlans = (function () {
   // Gallery
   var gallery = [];
   gallery.push({src:"images/exterior.jpg", thumb:"images/exterior-thumb.jpg", cat:"exterior", cap:"Exterior"});
-  upperPhotos.forEach(function(id){ gallery.push({src:P(id), thumb:T(id), cat:"bedrooms", cap:"Upper-level bedroom"}); });
-  lowerPhotos.concat(["002540677"]).forEach(function(id){ gallery.push({src:P(id), thumb:T(id), cat:"bedrooms", cap:"Lower-level bedroom"}); });
+  upperPhotos.forEach(function(id){ gallery.push({src:P(id), thumb:T(id), cat:"bedrooms", cap:photoRoom[id]}); });
+  lowerPhotos.concat(["002540677"]).forEach(function(id){ gallery.push({src:P(id), thumb:T(id), cat:"bedrooms", cap:photoRoom[id]}); });
   kitchenPhotos.forEach(function(id){ gallery.push({src:P(id), thumb:T(id), cat:"kitchen", cap:"Kitchen"}); });
 
   var gg = document.getElementById("galleryGrid");
@@ -703,11 +721,11 @@ window.NorthupPlans = (function () {
   // ---------- Floor plans (SVG) ----------
   var PLANS = window.NorthupPlans;
   var ROOM_PLAN_ID = {
-    "Upper Primary Bedroom": "u-primary",
-    "Upper Secondary Bedroom": "u-bed2",
-    "Lower Bedroom (14' × 11')": "l-br1",
-    "Lower Bedroom (mid-sized)": "l-br2",
-    "Lower Smallest Bedroom": "l-br3"
+    "Bedroom 1 — Upper Primary": "u-primary",
+    "Bedroom 2 — Upper Secondary": "u-bed2",
+    "Bedroom 3 — Lower Front-Left": "l-br1",
+    "Bedroom 4 — Lower Front-Right": "l-br2",
+    "Bedroom 5 — Lower Back-Right": "l-br3"
   };
   document.getElementById("planUpper").innerHTML = PLANS.upper({});
   document.getElementById("planLower").innerHTML = PLANS.lower({});
@@ -732,11 +750,11 @@ window.NorthupPlans = (function () {
   // ---------- Interactive floor plan explorer ----------
   (function(){
     var info = {
-      "u-primary": { name:"Upper Primary Bedroom", level:"Upper Level", size:"15'8\" × 11'1\" (about 174 sq ft)", bed:"California King bed", price:1150, photos:["020114612","020200098"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
-      "u-bed2": { name:"Upper Secondary Bedroom", level:"Upper Level", size:"13'2\" × 9'10\" (about 130 sq ft)", bed:"California King bed", price:1100, photos:["020252307","020301091","020309639"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
-      "l-br1": { name:"Lower Bedroom 1 (14' × 11')", level:"Lower Level", size:"14' × 11' (about 154 sq ft)", bed:"Queen bed", price:1150, photos:["002416591","002524831"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
-      "l-br2": { name:"Lower Bedroom 2 (mid-sized)", level:"Lower Level", size:"Mid-sized downstairs room", bed:"Queen bed", price:1000, photos:["002548629","002627334"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
-      "l-br3": { name:"Lower Bedroom 3 (smallest)", level:"Lower Level", size:"10'9¾\" × 11'9\" (about 127 sq ft)", bed:"Queen bed", price:900, photos:["003931255","003945900","002657724"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
+      "u-primary": { name:"Bedroom 1 — Upper Primary", level:"Upper Level", size:"15'8\" × 11'1\" (about 174 sq ft)", bed:"California King bed", price:1150, photos:["020114612","020200098"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
+      "u-bed2": { name:"Bedroom 2 — Upper Secondary", level:"Upper Level", size:"13'2\" × 9'10\" (about 130 sq ft)", bed:"California King bed", price:1100, photos:["020252307","020301091","020309639"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
+      "l-br1": { name:"Bedroom 3 — Lower Front-Left", level:"Lower Level", size:"Front-left downstairs room", bed:"Queen bed", price:1000, photos:["003931255","003945900"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
+      "l-br2": { name:"Bedroom 4 — Lower Front-Right", level:"Lower Level", size:"14' × 11' (about 154 sq ft)", bed:"Queen bed", price:1150, photos:["002627334","002657724","002720144","002812524"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
+      "l-br3": { name:"Bedroom 5 — Lower Back-Right", level:"Lower Level", size:"10'9¾\" × 11'9\" (about 127 sq ft)", bed:"Queen bed", price:900, photos:["002416591","002524831","002540677","002548629"], feats:["50\" TV","Sealy memory foam mattress","Desk","Closet"] },
       "u-living": { name:"Living Room", level:"Upper Level", feats:["60\" TV","Dining area alongside"] },
       "u-kitchen": { name:"Kitchen", level:"Upper Level", size:"8'10\" × 9'10\"", feats:["One of the two kitchens in the house"] },
       "u-dining": { name:"Dining Area", level:"Upper Level", size:"8'7\" × 10'2\"", feats:["Next to the kitchen and living room"] },
@@ -748,9 +766,9 @@ window.NorthupPlans = (function () {
       "l-laundry": { name:"Washer / Dryer & Water Heater", level:"Lower Level", feats:["One of the two laundry rooms in the house"] },
       "l-hall": { name:"Hallway", level:"Lower Level", feats:["Connects the lower-level rooms"] },
       "l-stairs": { name:"Stairs & Mid-Level Landing", level:"Lower Level", feats:["Mid-level front door"] },
-      "l-br1closet": { name:"Bedroom 1 Closet", level:"Lower Level", feats:["Closet for Lower Bedroom 1"] },
-      "l-br2closet": { name:"Bedroom 2 Closet", level:"Lower Level", feats:["Closet for Lower Bedroom 2"] },
-      "l-br3closet": { name:"Bedroom 3 Closet", level:"Lower Level", feats:["Closet for Lower Bedroom 3"] }
+      "l-br1closet": { name:"Bedroom 3 Closet", level:"Lower Level", feats:["Closet for Bedroom 3"] },
+      "l-br2closet": { name:"Bedroom 4 Closet", level:"Lower Level", feats:["Closet for Bedroom 4"] },
+      "l-br3closet": { name:"Bedroom 5 Closet", level:"Lower Level", feats:["Closet for Bedroom 5"] }
     };
     var planEl = document.getElementById("xpPlan"), panel = document.getElementById("xpPanel");
     var floor = "upper", locked = "u-primary", current = null;
